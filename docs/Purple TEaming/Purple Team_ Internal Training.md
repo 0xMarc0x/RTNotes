@@ -1,0 +1,115 @@
+# Purple Team: Internal Training
+
+See [Purple Team: Industry Training](/display/STA/Purple+Team%3A+Industry+Training) for external training and certifications.
+
+Purple Teams are coming in HOT, ASG can no longer bear the brunt of them, so we need to train up the overall practice (and in future, the industry :wink:).
+
+Rough Agenda
+
+- Basics
+  - What is purple teaming?
+    - What does a PT attempt to accomplish?
+      - Test of controls
+      - Test of process
+      - Test of people
+    - What is a TTP?
+    - What is the MITRE attack framework?
+    - An insight into the blues
+      - SIEM / EDR / UEBA / (Firewall/Email/Proxy) logs / Alerts
+      - What is a SOC?
+      - What is a Level 1 SOC?
+      - What is a Fully managed SOC?
+    - PT are holistic, not a SOC review
+  - TTP vs. testcase
+  - Blind vs. Logged vs. Alerted vs. Blocked
+  - Logs
+    - Visibility gaps
+      - Intentional (low value / used up throughput allocations)
+      - Unintentional (source goes down / never hooked up)
+    - What does a quality log look like?
+      - Timely
+      - Detailed
+      - Tagged correctly
+      - Attributable / cross-referenced
+      - Reliable
+      - Searchable
+      - Internal IP address or tied to single user
+  - Detections
+    - Multiple levels of detections (pyramid of pain)
+    - Multiple complexities of detections
+      - Hashes
+      - REGEX e.g. CLI args
+      - ML/AI/Behavioural
+    - What does a quality detection look like?
+      - Timely
+      - Reliable
+      - Complex (e.g. not just REGEX)
+      - Multi-faceted (e.g. Sysmon + EDR detection)
+  - Alerts
+    - What does a quality alert look like?
+      - Timely
+      - Reliable
+      - Sent to the correct team(s)
+      - 24/7 action
+      - Low-noise
+      - Summarises details
+      - Shows context
+  - Prevention
+    - Better than detection!
+    - SOE hardening, firewall hardening etc.
+    - Get pentests first
+    - Auto-containment
+      - Maybe not on DCs :smile:
+- Planning
+  - Testcase development
+    - PTs emulate threat actor TTPs, what does the client want
+    - Was TI involved in the process? If so the TTPs need to be developed based on the TI report
+    - Generic vs. scenario driven
+    - Ransomware
+    - Backup compromise
+  - Access to their env / user accounts
+    - This is not a breach the perimeter engagement, it's collaborative
+    - Standard user account as well as a representative OS is required for most of the TTPs
+    - Privileged access (i.e. local admin as well as Domain Admin) will also be required during the engagement. Domain Admin is not necessary for the entire duration of the engagement, however, it is required to perform privileged TTPs within AD. A good amount of time (on average) would be 3 days to ensure those TTPs can be run and re-run if required.
+  - Contact points
+  - What's their SOC model?
+  - Agree on rough testcase plan
+  - Agree on a communication plan. PTs have way more comms with clients than many other types of engagements and this needs to be setup prior to kick-off. A teams chat is probably the most direct and effective as well as a daily catch up.
+- Execution
+  - Client communications
+  - Iterating on TTP
+    - You might want to jump to the l33t stuff, but sometimes you have to start with e.g. task manager LSASS dumping
+    - If you're caught / detected, think about why
+      - Signature
+      - Regex
+      - Command line arguments
+      - LDAP queries
+      - EDR
+      - Etc.
+    - What's the next level of complexity / evasion to pull off the testcase and/or bypass detection
+    - Ensure you aren't performing the same task over different TTPs. e.g. testing that you can obfuscate sharphound and then run it is the same task as obfuscating any signatured binary. Try to understand the intention of the TTP and underlying actions that tooling is performing and attempt to replicate that to provide full coverage.
+    - All of these points need to be taken into consideration when rating the effectiveness of both preventative and detective controls
+  - Tracking data
+    - Use a centralised tracking platform
+    - Why do we track every little detail?
+      - Evidence
+      - To allow the client to replay attacks
+      - Allows for post-mortem log searching
+      - Attributes events to us if DFIR dig stuff up in future
+  - Selecting new TTP
+    - The client wants coverage, not 90% of testcases in e.g. Credential Access
+    - Not too much overlapping
+      - E.g. if you've already run SharpHound, what's running ADFind going to prove? LDAP logging / detection has already been proven
+  - Log Confusion
+    - Running a ton of LSASS dumps with different tools/techniques in quick succession can quickly overwhelm the blue teams log sources. When performing these tasks try getting one tool to extract LSASS and then either wait a while or move on to some lateral movement or enumeration tasks (which would be a logical next step in an attack)
+  - Attack Chain Execution
+    - Although the TTPs can seem like a big list of tasks to perform remember that pumping out 50 TTPs in quick succession on the endpoint machine provided does not actually add as much value as moving logically through TTPs to simulate an attack. Executing commands and malicious activities in different parts of the network provides a more realistic approach as well as assists in identifying any potential issues with EDR/logging configurations across the environment. Additionally it will assist with the attack chain part of reporting.
+- Reporting
+  - Customised recommendations
+  - Stick to the scoring framework
+    - Two analysts should have scores within +-0.5 of each other
+- PurpleOps
+  - Demo
+  - Reporting through Twilight
+  - Wall of fame for people who messed it up? :laugh:
+- Q&A

@@ -1,0 +1,36 @@
+site_name: RTNotes
+site_description: Red team notes — adversary simulation, evasion, and purple teaming
+site_url: https://rtnotes.pages.dev
+
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: red
+    accent: deep orange
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+plugins:
+  - search
+  - awesome-pages
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - tables
+  - toc:
+      permalink: true
